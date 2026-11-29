@@ -1,4 +1,4 @@
-import 'package:ai_finance_coach/main.dart';
+import 'package:ai_finance_coach/app/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
