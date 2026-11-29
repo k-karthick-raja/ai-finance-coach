@@ -14,6 +14,24 @@ demo data.
 - **Low-balance alerts** — a warning before spending crosses a limit you set.
 - **EMI & bill planner** — an EMI calculator and bill reminders.
 
+## Demo data
+
+The app ships with sample data only, so the dashboard, transactions list
+and insights screens can be built without a backend:
+
+- **2 accounts** — Main Savings and Everyday Spending.
+- **12 transactions** — November 2026 salary and spending across groceries,
+  food, transport, rent, utilities, entertainment and shopping.
+- **4 bills** — December rent, electricity and broadband, plus a paid
+  mobile recharge.
+
+The data lives in
+`lib/features/expenses/data/datasources/demo_data_source.dart` and is read
+through `ExpenseRepository` (`lib/features/expenses/domain/repositories/`),
+so a real data source can replace it later behind the same interface. No
+screen shows this data yet — the dashboard and transactions list land in
+later changes.
+
 ## The "AI" in v1
 
 In v1 the "coach" is clear, rule-based insight on demo data: spending
