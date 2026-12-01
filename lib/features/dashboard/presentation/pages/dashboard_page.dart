@@ -1,27 +1,165 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Dashboard placeholder.
-///
-/// The real dashboard (balance summary, this-month spending, upcoming
-/// bills) lands in PR 3. Until then this page is an honest stub: no fake
-/// balances, and no demo data dressed up as real.
+import '../../../expenses/domain/repositories/expense_repository.dart';
+import '../cubit/dashboard_cubit.dart';
+import '../cubit/dashboard_state.dart';
+import '../widgets/balance_card.dart';
+import '../widgets/recent_transactions.dart';
+import '../widgets/spending_summary.dart';
+import '../widgets/upcoming_bills.dart';
+
+/// Home screen: balance, this-month spending, upcoming bills and recent
+/// transactions, all read from the demo data through [ExpenseRepository].
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => DashboardCubit(context.read<ExpenseRepository>())
+        ..loadDashboard(),
+      child: const _DashboardView(),
+    );
+  }
+}
+
+/// The dashboard itself, with quick actions that jump to each section.
+class _DashboardView extends StatefulWidget {
+  const _DashboardView({super.key});
+
+  @override
+  State<_DashboardView> createState() => _DashboardViewState();
+}
+
+class _DashboardViewState extends State<_DashboardView> {
+  final _spendingKey = GlobalKey();
+  final _billsKey = GlobalKey();
+  final _transactionsKey = GlobalKey();
+
+  void _scrollTo(GlobalKey key) {
+    final section = key.currentContext;
+    if (section != null) {
+      Scrollable.ensureVisible(
+        section,
+        duration: const Duration(milliseconds: 300),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('AI Finance Coach')),
-      body: const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text(
-            'Dashboard — coming soon in PR 3.\n\n'
-            'Balance summary, this-month spending and upcoming bills '
-            'will live here, on demo data only.',
-            textAlign: TextAlign.center,
-          ),
-        ),
+      body: BlocBuilder<DashboardCubit, DashboardState>(
+        builder: (context, state) {
+          if (state is DashboardLoading) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (state is DashboardError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(state.message, textAlign: TextAlign.center),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () =>
+                          context.read<DashboardCubit>().loadDashboard(),
+                      child: const Text('Try again'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+          final loaded = state as DashboardLoaded;
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                BalanceCard(
+                  accounts: loaded.accounts,
+                  totalBalance: loaded.totalBalance,
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    _QuickAction(
+                      icon: Icons.pie_chart,
+                      label: 'Spending',
+                      onTap: () => _scrollTo(_spendingKey),
+                    ),
+                    const SizedBox(width: 8),
+                    _QuickAction(
+                      icon: Icons.receipt_long,
+                      label: 'Bills',
+                      onTap: () => _scrollTo(_billsKey),
+                    ),
+                    const SizedBox(width: 8),
+                    _QuickAction(
+                      icon: Icons.list,
+                      label: 'Transactions',
+                      onTap: () => _scrollTo(_transactionsKey),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                SpendingSummary(
+                  key: _spendingKey,
+                  summaryMonth: loaded.summaryMonth,
+                  monthIncome: loaded.monthIncome,
+                  monthExpense: loaded.monthExpense,
+                  topCategories: loaded.topCategories,
+                ),
+                const SizedBox(height: 16),
+                UpcomingBills(
+                  key: _billsKey,
+                  unpaidBills: loaded.unpaidBills,
+                  unpaidBillsTotal: loaded.unpaidBillsTotal,
+                  paidBills: loaded.paidBills,
+                ),
+                const SizedBox(height: 16),
+                RecentTransactions(
+                  key: _transactionsKey,
+                  transactions: loaded.recentTransactions,
+                ),
+                const SizedBox(height: 24),
+                const Text(
+                  'Demo data only — no real money.',
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    super.key,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: OutlinedButton.icon(
+        onPressed: onTap,
+        icon: Icon(icon),
+        label: Text(label),
       ),
     );
   }
