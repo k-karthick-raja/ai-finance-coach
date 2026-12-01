@@ -26,7 +26,7 @@ class DashboardPage extends StatelessWidget {
 
 /// The dashboard itself, with quick actions that jump to each section.
 class _DashboardView extends StatefulWidget {
-  const _DashboardView({super.key});
+  const _DashboardView();
 
   @override
   State<_DashboardView> createState() => _DashboardViewState();
@@ -146,7 +146,6 @@ class _QuickAction extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
-    super.key,
   });
 
   final IconData icon;

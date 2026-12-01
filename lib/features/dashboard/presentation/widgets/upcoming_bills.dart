@@ -52,7 +52,7 @@ class UpcomingBills extends StatelessWidget {
 }
 
 class _BillRow extends StatelessWidget {
-  const _BillRow({required this.bill, this.paid = false, super.key});
+  const _BillRow({required this.bill, this.paid = false});
 
   final Bill bill;
   final bool paid;
