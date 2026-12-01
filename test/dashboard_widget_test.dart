@@ -12,7 +12,7 @@ void main() {
     expect(find.text('₹14,519'), findsOneWidget);
     expect(find.text('House rent — December'), findsOneWidget);
     expect(find.text('Due 2 Dec'), findsOneWidget);
-    expect(find.text('Main Savings'), findsOneWidget);
+    expect(find.text('Main Savings · Savings'), findsOneWidget);
     expect(find.text('Weekly groceries'), findsWidgets);
   });
 }
