@@ -28,9 +28,9 @@ and insights screens can be built without a backend:
 The data lives in
 `lib/features/expenses/data/datasources/demo_data_source.dart` and is read
 through `ExpenseRepository` (`lib/features/expenses/domain/repositories/`),
-so a real data source can replace it later behind the same interface. No
-screen shows this data yet — the dashboard and transactions list land in
-later changes.
+so a real data source can replace it later behind the same interface. The
+dashboard shows the demo accounts, November spending and December bills;
+the transactions list and insights screens are still to come.
 
 ## The "AI" in v1
 
