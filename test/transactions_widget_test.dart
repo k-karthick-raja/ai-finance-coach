@@ -14,6 +14,12 @@ void main() {
   }
 
   testWidgets('shows all 12 transactions, newest first', (tester) async {
+    // All 12 rows must fit on screen: ListView only builds visible rows.
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await pumpPage(tester);
 
     expect(find.text('Transactions'), findsOneWidget);
