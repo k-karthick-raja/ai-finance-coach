@@ -13,6 +13,7 @@ demo data.
 - **Spending insights** — a category breakdown of demo spending.
 - **Low-balance alerts** — a warning before spending crosses a limit you set.
 - **EMI & bill planner** — an EMI calculator and bill reminders.
+- **Transactions list** — all demo transactions, newest first, with category filters.
 
 ## Demo data
 
