@@ -1,4 +1,4 @@
-import '../../domain/entities/transaction.dart';
+import '../domain/entities/transaction.dart';
 
 /// Formats a rupee amount with Indian digit grouping, no decimals.
 ///
