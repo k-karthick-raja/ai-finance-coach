@@ -13,6 +13,7 @@ demo data.
 - **Spending insights** — a category breakdown of demo spending.
 - **Low-balance alerts** — a warning before spending crosses a limit you set.
 - **EMI & bill planner** — an EMI calculator and bill reminders.
+- **Transactions list** — all demo transactions, newest first, with category filters.
 
 ## Demo data
 
@@ -30,7 +31,8 @@ The data lives in
 through `ExpenseRepository` (`lib/features/expenses/domain/repositories/`),
 so a real data source can replace it later behind the same interface. The
 dashboard shows the demo accounts, November spending and December bills;
-the transactions list and insights screens are still to come.
+the transactions list shows all demo transactions with category filters;
+the insights screen is still to come.
 
 ## The "AI" in v1
 
