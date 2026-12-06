@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/router/app_router.dart';
 import '../../../expenses/domain/entities/transaction.dart';
 import '../dashboard_format.dart';
 
@@ -47,6 +48,14 @@ class RecentTransactions extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: () =>
+                    Navigator.pushNamed(context, AppRouter.transactions),
+                child: const Text('View all'),
               ),
             ),
           ],
