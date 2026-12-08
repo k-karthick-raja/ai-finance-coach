@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/format/app_format.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../expenses/domain/entities/transaction.dart';
-import '../dashboard_format.dart';
 
 /// The latest transactions, newest first.
 class RecentTransactions extends StatelessWidget {

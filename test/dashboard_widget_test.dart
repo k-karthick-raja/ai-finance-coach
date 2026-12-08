@@ -15,4 +15,19 @@ void main() {
     expect(find.text('Main Savings · Savings'), findsOneWidget);
     expect(find.text('Weekly groceries'), findsWidgets);
   });
+
+  testWidgets('See full breakdown opens the insights screen',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const AiFinanceCoachApp());
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('See full breakdown'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('See full breakdown'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Spending insights'), findsOneWidget);
+    expect(find.text('44.3%'), findsOneWidget);
+  });
 }
