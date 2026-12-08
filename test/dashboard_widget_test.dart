@@ -21,6 +21,9 @@ void main() {
     await tester.pumpWidget(const AiFinanceCoachApp());
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('See full breakdown'));
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('See full breakdown'));
     await tester.pumpAndSettle();
 
