@@ -32,7 +32,7 @@ through `ExpenseRepository` (`lib/features/expenses/domain/repositories/`),
 so a real data source can replace it later behind the same interface. The
 dashboard shows the demo accounts, November spending and December bills;
 the transactions list shows all demo transactions with category filters;
-the insights screen is still to come.
+the insights screen shows the November spending breakdown, biggest first.
 
 ## The "AI" in v1
 

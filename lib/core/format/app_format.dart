@@ -1,4 +1,4 @@
-import '../../../features/expenses/domain/entities/transaction.dart';
+import '../../features/expenses/domain/entities/transaction.dart';
 
 const _months = <String>[
   'Jan',
@@ -54,6 +54,10 @@ String formatDayMonth(DateTime date) =>
 /// Full month and year, e.g. `November 2026`.
 String formatMonthYear(DateTime date) =>
     '${_monthNames[date.month - 1]} ${date.year}';
+
+/// Share of a total as a percentage with one decimal, e.g. `44.3%`.
+String formatShare(double share) =>
+    '${(share * 100).toStringAsFixed(1)}%';
 
 /// Display name for a spending category.
 String categoryLabel(ExpenseCategory category) {

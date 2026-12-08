@@ -4,6 +4,7 @@ import '../../features/coach/presentation/pages/coach_page.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../features/expenses/data/repositories/demo_expense_repository.dart';
 import '../../features/expenses/presentation/pages/transactions_page.dart';
+import '../../features/insights/presentation/pages/insights_page.dart';
 
 /// Named routes for the app.
 ///
@@ -12,6 +13,7 @@ abstract final class AppRouter {
   static const String dashboard = '/';
   static const String coach = '/coach';
   static const String transactions = '/transactions';
+  static const String insights = '/insights';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -28,6 +30,11 @@ abstract final class AppRouter {
       case transactions:
         return MaterialPageRoute<void>(
           builder: (_) => TransactionsPage(repository: DemoExpenseRepository()),
+          settings: settings,
+        );
+      case insights:
+        return MaterialPageRoute<void>(
+          builder: (_) => InsightsPage(repository: DemoExpenseRepository()),
           settings: settings,
         );
       default:

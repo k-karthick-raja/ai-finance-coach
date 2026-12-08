@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/format/app_format.dart';
+import '../../../../core/router/app_router.dart';
 import '../cubit/dashboard_state.dart';
-import '../dashboard_format.dart';
 
 /// This-month spending against income, with the biggest categories first.
 class SpendingSummary extends StatelessWidget {
@@ -47,6 +48,14 @@ class SpendingSummary extends StatelessWidget {
                     Text(formatRupees(spending.amount)),
                   ],
                 ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: () =>
+                    Navigator.pushNamed(context, AppRouter.insights),
+                child: const Text('See full breakdown'),
               ),
             ),
           ],
