@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../expenses/domain/entities/bill.dart';
-import '../dashboard_format.dart';
+import '../../../../core/format/app_format.dart';
 
 /// Bills still to pay, soonest due first, with paid bills listed below.
 class UpcomingBills extends StatelessWidget {
