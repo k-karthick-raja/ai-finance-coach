@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../expenses/domain/entities/account.dart';
-import '../dashboard_format.dart';
+import '../../../../core/format/app_format.dart';
 
 /// Total balance across the demo accounts, with each account listed.
 class BalanceCard extends StatelessWidget {
