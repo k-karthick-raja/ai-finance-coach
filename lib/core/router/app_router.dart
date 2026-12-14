@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/alerts/presentation/pages/alerts_page.dart';
 import '../../features/coach/presentation/pages/coach_page.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../features/expenses/data/repositories/demo_expense_repository.dart';
@@ -14,6 +15,7 @@ abstract final class AppRouter {
   static const String coach = '/coach';
   static const String transactions = '/transactions';
   static const String insights = '/insights';
+  static const String alerts = '/alerts';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -35,6 +37,11 @@ abstract final class AppRouter {
       case insights:
         return MaterialPageRoute<void>(
           builder: (_) => InsightsPage(repository: DemoExpenseRepository()),
+          settings: settings,
+        );
+      case alerts:
+        return MaterialPageRoute<void>(
+          builder: (_) => AlertsPage(repository: DemoExpenseRepository()),
           settings: settings,
         );
       default:

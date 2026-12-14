@@ -33,6 +33,8 @@ class DashboardLoaded extends DashboardState {
     required this.unpaidBillsTotal,
     required this.paidBills,
     required this.recentTransactions,
+    required this.alertAttentionCount,
+    required this.topAlertTitle,
   });
 
   /// The demo accounts.
@@ -65,6 +67,13 @@ class DashboardLoaded extends DashboardState {
 
   /// Latest transactions, newest first.
   final List<Transaction> recentTransactions;
+
+  /// How many low-balance checks need attention.
+  final int alertAttentionCount;
+
+  /// Headline of the most serious low-balance alert, when one needs
+  /// attention.
+  final String topAlertTitle;
 }
 
 /// The demo data could not be read.

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../expenses/domain/repositories/expense_repository.dart';
 import '../cubit/dashboard_cubit.dart';
 import '../cubit/dashboard_state.dart';
+import '../widgets/alerts_summary.dart';
 import '../widgets/balance_card.dart';
 import '../widgets/recent_transactions.dart';
 import '../widgets/spending_summary.dart';
@@ -84,6 +85,11 @@ class _DashboardViewState extends State<_DashboardView> {
                 BalanceCard(
                   accounts: loaded.accounts,
                   totalBalance: loaded.totalBalance,
+                ),
+                const SizedBox(height: 16),
+                AlertsSummary(
+                  attentionCount: loaded.alertAttentionCount,
+                  topAlertTitle: loaded.topAlertTitle,
                 ),
                 const SizedBox(height: 16),
                 Row(
