@@ -30,6 +30,12 @@ void main() {
     expect(loaded.recentTransactions.last.title, 'Weekly groceries');
     expect(loaded.recentTransactions.last.amount, 1980);
 
+    expect(loaded.alertAttentionCount, 2);
+    expect(
+      loaded.topAlertTitle,
+      'Upcoming bills are more than Everyday Spending',
+    );
+
     expect(loaded.paidBills.length, 1);
     expect(loaded.paidBills.first.name, 'Mobile recharge');
 

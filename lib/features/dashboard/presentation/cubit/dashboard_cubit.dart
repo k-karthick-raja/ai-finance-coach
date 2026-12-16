@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../alerts/domain/services/low_balance_alert_engine.dart';
 import '../../../expenses/domain/entities/transaction.dart';
 import '../../../expenses/domain/repositories/expense_repository.dart';
 import 'dashboard_state.dart';
@@ -65,6 +66,15 @@ class DashboardCubit extends Cubit<DashboardState> {
       final paidBills = bills.where((bill) => bill.isPaid).toList()
         ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
 
+      // Same alert engine as the alerts screen, run on the data
+      // already loaded here, so the counts cannot disagree.
+      final alertSummary = const LowBalanceAlertEngine().evaluate(
+        accounts: accounts,
+        transactions: transactions,
+        bills: bills,
+        asOf: latestDate,
+      );
+
       emit(DashboardLoaded(
         accounts: accounts,
         totalBalance: totalBalance,
@@ -79,6 +89,8 @@ class DashboardCubit extends Cubit<DashboardState> {
         ),
         paidBills: paidBills,
         recentTransactions: recentTransactions.take(5).toList(),
+        alertAttentionCount: alertSummary.attentionCount,
+        topAlertTitle: alertSummary.topAlert?.title ?? '',
       ));
     } on Object catch (_) {
       emit(const DashboardError('Could not load the dashboard.'));

@@ -30,4 +30,21 @@ void main() {
     expect(find.text('Spending insights'), findsOneWidget);
     expect(find.text('44.3%'), findsOneWidget);
   });
+
+  testWidgets('View alerts opens the alerts screen',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const AiFinanceCoachApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('2 things need attention'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('View alerts'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('View alerts'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Alerts'), findsOneWidget);
+    expect(find.textContaining('₹2,119 short'), findsOneWidget);
+  });
 }
