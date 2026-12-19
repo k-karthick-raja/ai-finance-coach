@@ -35,6 +35,8 @@ class DashboardLoaded extends DashboardState {
     required this.recentTransactions,
     required this.alertAttentionCount,
     required this.topAlertTitle,
+    required this.plannerBillsDueTotal,
+    required this.plannerLastDueDate,
   });
 
   /// The demo accounts.
@@ -74,6 +76,13 @@ class DashboardLoaded extends DashboardState {
   /// Headline of the most serious low-balance alert, when one needs
   /// attention.
   final String topAlertTitle;
+
+  /// Unpaid bills due within the horizon, from the alert checks, for
+  /// the planner card.
+  final double plannerBillsDueTotal;
+
+  /// Due date of the last upcoming bill, when there is one.
+  final DateTime? plannerLastDueDate;
 }
 
 /// The demo data could not be read.

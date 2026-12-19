@@ -75,6 +75,14 @@ class DashboardCubit extends Cubit<DashboardState> {
         asOf: latestDate,
       );
 
+      // Last due date among the bills the alert checks count as
+      // upcoming, for the planner card.
+      final horizon = latestDate
+          .add(const Duration(days: LowBalanceAlertEngine.billsHorizonDays));
+      final upcomingBills = unpaidBills
+          .where((bill) => !bill.dueDate.isAfter(horizon))
+          .toList();
+
       emit(DashboardLoaded(
         accounts: accounts,
         totalBalance: totalBalance,
@@ -91,6 +99,9 @@ class DashboardCubit extends Cubit<DashboardState> {
         recentTransactions: recentTransactions.take(5).toList(),
         alertAttentionCount: alertSummary.attentionCount,
         topAlertTitle: alertSummary.topAlert?.title ?? '',
+        plannerBillsDueTotal: alertSummary.upcomingBillsTotal,
+        plannerLastDueDate:
+            upcomingBills.isEmpty ? null : upcomingBills.last.dueDate,
       ));
     } on Object catch (_) {
       emit(const DashboardError('Could not load the dashboard.'));

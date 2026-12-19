@@ -47,4 +47,24 @@ void main() {
     expect(find.text('Alerts'), findsOneWidget);
     expect(find.textContaining('₹2,119 short'), findsOneWidget);
   });
+
+  testWidgets('Open planner opens the planner screen',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const AiFinanceCoachApp());
+    await tester.pumpAndSettle();
+
+    expect(
+      find.textContaining('₹14,519 in bills due by 8 Dec'),
+      findsOneWidget,
+    );
+
+    await tester.ensureVisible(find.text('Open planner'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Open planner'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('EMI & bill planner'), findsOneWidget);
+    expect(find.text('₹10,871'), findsOneWidget);
+  });
 }

@@ -15,7 +15,8 @@ demo data.
   low-balance moment: upcoming bills against the spending-account
   balance, the account buffer, spending pace against income, and the
   balance left after upcoming bills.
-- **EMI & bill planner** — an EMI calculator and bill reminders.
+- **EMI & bill planner** — an EMI calculator with a salary check, and
+  the upcoming bills with a coverage check.
 - **Transactions list** — all demo transactions, newest first, with category filters.
 
 ## Demo data
@@ -37,7 +38,9 @@ dashboard shows the demo accounts, November spending and December bills;
 the transactions list shows all demo transactions with category filters;
 the insights screen shows the November spending breakdown, biggest first;
 the alerts screen shows the low-balance checks, each with the figures
-and the rule behind it.
+and the rule behind it; the planner screen works out an EMI from the
+loan amount, interest rate and tenure, and lists the upcoming bills
+with whether the spending account can cover them.
 
 ## The "AI" in v1
 
