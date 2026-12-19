@@ -6,6 +6,7 @@ import '../cubit/dashboard_cubit.dart';
 import '../cubit/dashboard_state.dart';
 import '../widgets/alerts_summary.dart';
 import '../widgets/balance_card.dart';
+import '../widgets/planner_summary.dart';
 import '../widgets/recent_transactions.dart';
 import '../widgets/spending_summary.dart';
 import '../widgets/upcoming_bills.dart';
@@ -90,6 +91,11 @@ class _DashboardViewState extends State<_DashboardView> {
                 AlertsSummary(
                   attentionCount: loaded.alertAttentionCount,
                   topAlertTitle: loaded.topAlertTitle,
+                ),
+                const SizedBox(height: 16),
+                PlannerSummary(
+                  billsDueTotal: loaded.plannerBillsDueTotal,
+                  lastDueDate: loaded.plannerLastDueDate,
                 ),
                 const SizedBox(height: 16),
                 Row(
