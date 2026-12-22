@@ -28,7 +28,7 @@ abstract final class AppRouter {
         );
       case coach:
         return MaterialPageRoute<void>(
-          builder: (_) => const CoachPage(),
+          builder: (_) => CoachPage(repository: DemoExpenseRepository()),
           settings: settings,
         );
       case transactions:

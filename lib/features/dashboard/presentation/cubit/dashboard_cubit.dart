@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../alerts/domain/services/low_balance_alert_engine.dart';
+import '../../../coach/domain/services/coach_tip_engine.dart';
+import '../../../planner/domain/services/emi_calculator.dart';
 import '../../../expenses/domain/entities/transaction.dart';
 import '../../../expenses/domain/repositories/expense_repository.dart';
 import 'dashboard_state.dart';
@@ -75,6 +77,23 @@ class DashboardCubit extends Cubit<DashboardState> {
         asOf: latestDate,
       );
 
+      // Same coach rules as the coach screen, run on the data
+      // already loaded here, so the tip cannot disagree. The EMI
+      // rule checks the planner's example loan, as on that screen.
+      final exampleEmi = const EmiCalculator().calculate(
+        amount: EmiCalculator.defaultAmount,
+        annualRatePercent: EmiCalculator.defaultRatePercent,
+        years: EmiCalculator.defaultYears,
+        monthlySalary: monthIncome,
+      );
+      final coachSummary = const CoachTipEngine().evaluate(
+        accounts: accounts,
+        transactions: transactions,
+        bills: bills,
+        asOf: latestDate,
+        plannedMonthlyEmi: exampleEmi.monthlyEmi,
+      );
+
       // Last due date among the bills the alert checks count as
       // upcoming, for the planner card.
       final horizon = latestDate
@@ -102,6 +121,8 @@ class DashboardCubit extends Cubit<DashboardState> {
         plannerBillsDueTotal: alertSummary.upcomingBillsTotal,
         plannerLastDueDate:
             upcomingBills.isEmpty ? null : upcomingBills.last.dueDate,
+        coachTipCount: coachSummary.tips.length,
+        topCoachTipTitle: coachSummary.tips.first.title,
       ));
     } on Object catch (_) {
       emit(const DashboardError('Could not load the dashboard.'));
