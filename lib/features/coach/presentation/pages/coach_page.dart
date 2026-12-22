@@ -65,7 +65,7 @@ class CoachPage extends StatelessWidget {
                                 Theme.of(context).textTheme.titleMedium,
                           ),
                           const SizedBox(height: 8),
-                          Text(
+                          const Text(
                             'Worked out from your demo spending — '
                             'the figures behind each tip are shown '
                             'with it.',
