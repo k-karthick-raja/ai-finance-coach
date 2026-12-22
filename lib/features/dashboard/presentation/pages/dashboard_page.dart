@@ -5,6 +5,7 @@ import '../../../expenses/domain/repositories/expense_repository.dart';
 import '../cubit/dashboard_cubit.dart';
 import '../cubit/dashboard_state.dart';
 import '../widgets/alerts_summary.dart';
+import '../widgets/coach_summary.dart';
 import '../widgets/balance_card.dart';
 import '../widgets/planner_summary.dart';
 import '../widgets/recent_transactions.dart';
@@ -96,6 +97,11 @@ class _DashboardViewState extends State<_DashboardView> {
                 PlannerSummary(
                   billsDueTotal: loaded.plannerBillsDueTotal,
                   lastDueDate: loaded.plannerLastDueDate,
+                ),
+                const SizedBox(height: 16),
+                CoachSummary(
+                  tipCount: loaded.coachTipCount,
+                  topTipTitle: loaded.topCoachTipTitle,
                 ),
                 const SizedBox(height: 16),
                 Row(

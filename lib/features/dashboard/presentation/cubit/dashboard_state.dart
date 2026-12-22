@@ -37,6 +37,8 @@ class DashboardLoaded extends DashboardState {
     required this.topAlertTitle,
     required this.plannerBillsDueTotal,
     required this.plannerLastDueDate,
+    required this.coachTipCount,
+    required this.topCoachTipTitle,
   });
 
   /// The demo accounts.
@@ -83,6 +85,12 @@ class DashboardLoaded extends DashboardState {
 
   /// Due date of the last upcoming bill, when there is one.
   final DateTime? plannerLastDueDate;
+
+  /// How many coach tips there are right now.
+  final int coachTipCount;
+
+  /// Headline of the most urgent coach tip.
+  final String topCoachTipTitle;
 }
 
 /// The demo data could not be read.

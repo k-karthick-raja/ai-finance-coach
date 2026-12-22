@@ -17,6 +17,9 @@ demo data.
   balance left after upcoming bills.
 - **EMI & bill planner** — an EMI calculator with a salary check, and
   the upcoming bills with a coverage check.
+- **Coach tips** — at most three rule-based tips from the demo data,
+  most urgent first, each with the exact figure behind it and one
+  clear action.
 - **Transactions list** — all demo transactions, newest first, with category filters.
 
 ## Demo data
@@ -40,14 +43,19 @@ the insights screen shows the November spending breakdown, biggest first;
 the alerts screen shows the low-balance checks, each with the figures
 and the rule behind it; the planner screen works out an EMI from the
 loan amount, interest rate and tenure, and lists the upcoming bills
-with whether the spending account can cover them.
+with whether the spending account can cover them; the coach screen
+turns the same figures into at most three tips — bills against the
+safe balance, rent and EMI against salary, spending pace, and a
+surplus worth moving to savings.
 
 ## The "AI" in v1
 
 In v1 the "coach" is clear, rule-based insight on demo data: spending
-categories, a low-balance warning, and an EMI check. A later PR can add a
-real model call behind the same interface so the app can explain a
-transaction in plain language.
+categories, a low-balance warning, an EMI check, and coach tips where
+deterministic code calculates every number and decides which tips
+fire. A later change can add a real model call behind the same
+interface so the app can explain the calculated tips in plain
+language, without ever changing a figure.
 
 ## Architecture
 
