@@ -20,7 +20,7 @@ class GeminiTipExplainer implements TipExplainer {
   GeminiTipExplainer({
     http.Client? client,
     this.apiKey = const String.fromEnvironment('GEMINI_API_KEY'),
-    this.model = 'gemini-3.6-flash',
+    this.model = 'gemini-3.5-flash-lite',
   }) : _client = client ?? http.Client();
 
   final http.Client _client;
@@ -52,7 +52,7 @@ class GeminiTipExplainer implements TipExplainer {
               ],
             }),
           )
-          .timeout(const Duration(seconds: 15));
+          .timeout(const Duration(seconds: 60));
       if (response.statusCode != 200) {
         // Status only — never log the key or the request URL.
         debugPrint(
