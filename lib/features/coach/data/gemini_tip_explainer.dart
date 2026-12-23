@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../domain/entities/coach_tip.dart';
@@ -19,7 +20,7 @@ class GeminiTipExplainer implements TipExplainer {
   GeminiTipExplainer({
     http.Client? client,
     this.apiKey = const String.fromEnvironment('GEMINI_API_KEY'),
-    this.model = 'gemini-2.0-flash',
+    this.model = 'gemini-3.6-flash',
   }) : _client = client ?? http.Client();
 
   final http.Client _client;
@@ -52,7 +53,14 @@ class GeminiTipExplainer implements TipExplainer {
             }),
           )
           .timeout(const Duration(seconds: 15));
-      if (response.statusCode != 200) return null;
+      if (response.statusCode != 200) {
+        // Status only — never log the key or the request URL.
+        debugPrint(
+          'Gemini explain failed: HTTP ${response.statusCode} '
+          '(model $model), falling back to rule text.',
+        );
+        return null;
+      }
       final decoded = jsonDecode(response.body) as Map<String, dynamic>;
       final candidates = decoded['candidates'] as List<dynamic>?;
       if (candidates == null || candidates.isEmpty) return null;
@@ -64,7 +72,11 @@ class GeminiTipExplainer implements TipExplainer {
       final text =
           ((parts.first as Map<String, dynamic>)['text'] as String?)?.trim();
       return (text == null || text.isEmpty) ? null : text;
-    } on Object {
+    } on Object catch (error) {
+      debugPrint(
+        'Gemini explain failed: ${error.runtimeType}, '
+        'falling back to rule text.',
+      );
       return null;
     }
   }
