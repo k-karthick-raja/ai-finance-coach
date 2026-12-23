@@ -12,10 +12,14 @@ class CoachLoading extends CoachState {
 
 /// Demo data loaded, tips already worked out.
 class CoachLoaded extends CoachState {
-  const CoachLoaded({required this.summary});
+  const CoachLoaded({required this.summary, this.explanations = const []});
 
   /// The coach tips, most urgent first.
   final CoachTipsSummary summary;
+
+  /// Plain-language explanation per tip, same order as the tips.
+  /// Null (or missing) means the rule-based text stands on its own.
+  final List<String?> explanations;
 }
 
 /// The demo data could not be read.

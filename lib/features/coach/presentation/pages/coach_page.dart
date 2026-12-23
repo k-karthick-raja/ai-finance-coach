@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/format/app_format.dart';
 import '../../../expenses/domain/repositories/expense_repository.dart';
+import '../../data/gemini_tip_explainer.dart';
 import '../cubit/coach_cubit.dart';
 import '../cubit/coach_state.dart';
 import '../widgets/tip_card.dart';
@@ -17,7 +18,9 @@ class CoachPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => CoachCubit(repository)..loadTips(),
+      create: (_) =>
+          CoachCubit(repository, explainer: GeminiTipExplainer())
+            ..loadTips(),
       child: Scaffold(
         appBar: AppBar(title: const Text('Coach')),
         body: BlocBuilder<CoachCubit, CoachState>(
@@ -44,7 +47,8 @@ class CoachPage extends StatelessWidget {
                 ),
               );
             }
-            final summary = (state as CoachLoaded).summary;
+            final loaded = state as CoachLoaded;
+            final summary = loaded.summary;
             final count = summary.tips.length;
             return SingleChildScrollView(
               padding: const EdgeInsets.all(16),
@@ -84,7 +88,12 @@ class CoachPage extends StatelessWidget {
                   const SizedBox(height: 16),
                   for (var i = 0; i < summary.tips.length; i++) ...[
                     if (i > 0) const SizedBox(height: 16),
-                    TipCard(tip: summary.tips[i]),
+                    TipCard(
+                      tip: summary.tips[i],
+                      explanation: i < loaded.explanations.length
+                          ? loaded.explanations[i]
+                          : null,
+                    ),
                   ],
                   const SizedBox(height: 24),
                   const Text(

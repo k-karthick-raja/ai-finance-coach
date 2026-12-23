@@ -5,9 +5,13 @@ import '../../domain/entities/coach_tip.dart';
 /// One coach tip: headline, the exact figure behind it, and the one
 /// action to take.
 class TipCard extends StatelessWidget {
-  const TipCard({required this.tip, super.key});
+  const TipCard({required this.tip, this.explanation, super.key});
 
   final CoachTip tip;
+
+  /// Optional plain-language version of the tip. The rule-based
+  /// reason and action always stay visible above it.
+  final String? explanation;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +58,13 @@ class TipCard extends StatelessWidget {
             Text(tip.reason),
             const SizedBox(height: 8),
             Text('Action: ${tip.action}'),
+            if (explanation != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                'In simple words: $explanation',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
           ],
         ),
       ),
