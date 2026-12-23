@@ -50,12 +50,19 @@ surplus worth moving to savings.
 
 ## The "AI" in v1
 
-In v1 the "coach" is clear, rule-based insight on demo data: spending
+The "coach" is clear, rule-based insight on demo data: spending
 categories, a low-balance warning, an EMI check, and coach tips where
 deterministic code calculates every number and decides which tips
-fire. A later change can add a real model call behind the same
-interface so the app can explain the calculated tips in plain
-language, without ever changing a figure.
+fire. On top of that, an optional Gemini layer explains each tip in
+plain language — code calculates, AI explains, and the rule-based
+text is the fallback whenever the API or the key is unavailable. The
+key is passed at run time and never stored in the repo:
+
+```
+flutter run --dart-define=GEMINI_API_KEY=your-key-here
+```
+
+Without a key the app runs exactly as before, rule text only.
 
 ## Architecture
 
