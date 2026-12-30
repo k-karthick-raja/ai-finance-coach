@@ -8,13 +8,18 @@ import '../features/expenses/domain/repositories/expense_repository.dart';
 
 /// Root widget of the AI Finance Coach.
 class AiFinanceCoachApp extends StatelessWidget {
-  const AiFinanceCoachApp({super.key});
+  const AiFinanceCoachApp({super.key, this.repository});
+
+  /// Where transactions come from. Defaults to the on-device store;
+  /// tests pass the demo repository so they never touch platform
+  /// storage, which never answers inside a widget test.
+  final ExpenseRepository? repository;
 
   @override
   Widget build(BuildContext context) {
     // One repository for the whole app, so every screen reads the same
     // transactions the user saved on this device.
-    final repository = LocalExpenseRepository();
+    final repository = this.repository ?? LocalExpenseRepository();
     return RepositoryProvider<ExpenseRepository>.value(
       value: repository,
       child: MaterialApp(
