@@ -1,5 +1,5 @@
 name: ai_finance_coach
-description: "AI Finance Coach — spending insights, low-balance alerts, and an EMI & bill planner, on demo data only."
+description: "AI Finance Coach — spending insights, low-balance alerts, and an EMI & bill planner. Your entries stay on your device."
 publish_to: "none"
 version: 0.1.0+1
 
@@ -12,6 +12,7 @@ dependencies:
     sdk: flutter
   flutter_bloc: ^8.1.6
   http: ^1.2.0
+  shared_preferences: ^2.3.2
 
 dev_dependencies:
   flutter_lints: ^4.0.0

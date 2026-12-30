@@ -1,10 +1,13 @@
 import 'package:ai_finance_coach/app/app.dart';
+import 'package:ai_finance_coach/features/expenses/data/repositories/demo_expense_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('Dashboard shows balance, spending and upcoming bills',
       (WidgetTester tester) async {
-    await tester.pumpWidget(const AiFinanceCoachApp());
+    await tester.pumpWidget(
+      AiFinanceCoachApp(repository: DemoExpenseRepository()),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('₹60,650'), findsOneWidget);
@@ -18,7 +21,9 @@ void main() {
 
   testWidgets('See full breakdown opens the insights screen',
       (WidgetTester tester) async {
-    await tester.pumpWidget(const AiFinanceCoachApp());
+    await tester.pumpWidget(
+      AiFinanceCoachApp(repository: DemoExpenseRepository()),
+    );
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('See full breakdown'));
@@ -33,7 +38,9 @@ void main() {
 
   testWidgets('View alerts opens the alerts screen',
       (WidgetTester tester) async {
-    await tester.pumpWidget(const AiFinanceCoachApp());
+    await tester.pumpWidget(
+      AiFinanceCoachApp(repository: DemoExpenseRepository()),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('2 things need attention'), findsOneWidget);
@@ -50,7 +57,9 @@ void main() {
 
   testWidgets('Open planner opens the planner screen',
       (WidgetTester tester) async {
-    await tester.pumpWidget(const AiFinanceCoachApp());
+    await tester.pumpWidget(
+      AiFinanceCoachApp(repository: DemoExpenseRepository()),
+    );
     await tester.pumpAndSettle();
 
     expect(

@@ -7,14 +7,18 @@ import '../transactions_format.dart';
 ///
 /// Income shows in green with a +, expenses with a −.
 class TransactionRow extends StatelessWidget {
-  const TransactionRow({required this.transaction, super.key});
+  const TransactionRow({required this.transaction, this.onTap, super.key});
 
   final Transaction transaction;
+
+  /// Opens the edit form for this transaction, when set.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final isIncome = transaction.type == TransactionType.income;
     return ListTile(
+      onTap: onTap,
       title: Text(transaction.title),
       subtitle: Text(formatDate(transaction.date)),
       trailing: Text(

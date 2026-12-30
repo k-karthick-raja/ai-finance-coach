@@ -29,7 +29,7 @@ void main() {
     );
     expect(find.text('Weekly groceries'), findsNWidgets(3));
     expect(find.text('Salary — November'), findsOneWidget);
-    expect(find.text('Demo data only — no real money.'), findsOneWidget);
+    expect(find.text('Saved on this device. Tap a row to edit it.'), findsOneWidget);
   });
 
   testWidgets('filtering by Groceries shows only groceries', (tester) async {
@@ -42,5 +42,36 @@ void main() {
     expect(find.text('Weekly groceries'), findsNWidgets(3));
     expect(find.text('House rent'), findsNothing);
     expect(find.text('Salary — November'), findsNothing);
+  });
+
+  testWidgets('adding a transaction from the + button shows it in the list',
+      (tester) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpPage(tester);
+
+    await tester.tap(find.byIcon(Icons.add));
+    await tester.pumpAndSettle();
+    expect(find.text('Add transaction'), findsWidgets);
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Title'),
+      'Filter coffee',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Amount (₹)'),
+      '60',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Add transaction'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Filter coffee'), findsOneWidget);
+    expect(
+      find.text('13 transactions · ₹65,000 in · ₹27,159 spent'),
+      findsOneWidget,
+    );
   });
 }

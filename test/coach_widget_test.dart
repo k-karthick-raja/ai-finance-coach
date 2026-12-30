@@ -38,7 +38,9 @@ void main() {
 
   testWidgets('View tips on the dashboard opens the coach screen',
       (WidgetTester tester) async {
-    await tester.pumpWidget(const AiFinanceCoachApp());
+    await tester.pumpWidget(
+      AiFinanceCoachApp(repository: DemoExpenseRepository()),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Coach tip'), findsOneWidget);

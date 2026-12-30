@@ -1,12 +1,12 @@
 # AI Finance Coach
 
 A Flutter app that helps you see where your money goes, get a heads-up
-before a low-balance moment, and plan EMIs and bills — built entirely on
-demo data.
+before a low-balance moment, and plan EMIs and bills — starting from sample data you can replace with your own entries.
 
-> **Demo data only.** No real money, no bank account, and no financial
-> data is ever connected to this app. Everything you see is sample data,
-> labelled as such.
+> **Your data stays on your device.** No bank account is connected and
+> nothing is sent anywhere. The app starts with sample data so every
+> screen works on first launch; transactions you add or edit are saved
+> locally and replace the sample entries over time.
 
 ## What it does (planned)
 
@@ -20,12 +20,15 @@ demo data.
 - **Coach tips** — at most three rule-based tips from the demo data,
   most urgent first, each with the exact figure behind it and one
   clear action.
-- **Transactions list** — all demo transactions, newest first, with category filters.
+- **Transactions list** — newest first, with category filters. Add your
+  own with the + button, tap a row to edit it; entries are saved on the
+  device through a small offline action queue, so a save is never lost
+  if the app closes mid-way.
 
-## Demo data
+## Sample data
 
-The app ships with sample data only, so the dashboard, transactions list
-and insights screens can be built without a backend:
+The app ships with sample data as a seed, so the dashboard, transactions
+list and insights screens work without a backend:
 
 - **2 accounts** — Main Savings and Everyday Spending.
 - **12 transactions** — November 2026 salary and spending across groceries,

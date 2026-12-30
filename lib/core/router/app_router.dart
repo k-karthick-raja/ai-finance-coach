@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../features/alerts/presentation/pages/alerts_page.dart';
 import '../../features/coach/presentation/pages/coach_page.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
-import '../../features/expenses/data/repositories/demo_expense_repository.dart';
+import '../../features/expenses/domain/repositories/expense_repository.dart';
 import '../../features/expenses/presentation/pages/transactions_page.dart';
 import '../../features/insights/presentation/pages/insights_page.dart';
 import '../../features/planner/presentation/pages/planner_page.dart';
@@ -19,7 +19,18 @@ abstract final class AppRouter {
   static const String alerts = '/alerts';
   static const String planner = '/planner';
 
-  static Route<dynamic> onGenerateRoute(RouteSettings settings) {
+  /// Routes wired to the app's one shared [repository], so a transaction
+  /// saved on one screen is the same data every other screen reads.
+  static Route<dynamic> Function(RouteSettings) withRepository(
+    ExpenseRepository repository,
+  ) {
+    return (settings) => _onGenerateRoute(settings, repository);
+  }
+
+  static Route<dynamic> _onGenerateRoute(
+    RouteSettings settings,
+    ExpenseRepository repository,
+  ) {
     switch (settings.name) {
       case dashboard:
         return MaterialPageRoute<void>(
@@ -28,27 +39,27 @@ abstract final class AppRouter {
         );
       case coach:
         return MaterialPageRoute<void>(
-          builder: (_) => CoachPage(repository: DemoExpenseRepository()),
+          builder: (_) => CoachPage(repository: repository),
           settings: settings,
         );
       case transactions:
         return MaterialPageRoute<void>(
-          builder: (_) => TransactionsPage(repository: DemoExpenseRepository()),
+          builder: (_) => TransactionsPage(repository: repository),
           settings: settings,
         );
       case insights:
         return MaterialPageRoute<void>(
-          builder: (_) => InsightsPage(repository: DemoExpenseRepository()),
+          builder: (_) => InsightsPage(repository: repository),
           settings: settings,
         );
       case alerts:
         return MaterialPageRoute<void>(
-          builder: (_) => AlertsPage(repository: DemoExpenseRepository()),
+          builder: (_) => AlertsPage(repository: repository),
           settings: settings,
         );
       case planner:
         return MaterialPageRoute<void>(
-          builder: (_) => PlannerPage(repository: DemoExpenseRepository()),
+          builder: (_) => PlannerPage(repository: repository),
           settings: settings,
         );
       default:
