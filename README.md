@@ -3,12 +3,9 @@
 A Flutter app that helps you see where your money goes, get a heads-up
 before a low-balance moment, and plan EMIs and bills — starting from sample data you can replace with your own entries.
 
-> **Your data stays on your device.** No bank account is connected and
-> nothing is sent anywhere. The app starts with sample data so every
-> screen works on first launch; transactions you add or edit are saved
-> locally and replace the sample entries over time.
+> **Your data is saved on your device.** No bank account is connected. Without a Gemini key, nothing is sent anywhere. With a key, each coach tip's title, reason (including its figures) and action are sent to Gemini to word the explanation. The app starts with sample data so every screen works on first launch; transactions you add or edit are saved locally and replace the sample entries over time.
 
-## What it does (planned)
+## What it does
 
 - **Spending insights** — a category breakdown of demo spending.
 - **Low-balance alerts** — rule-based checks that warn before a
